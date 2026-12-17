@@ -1,0 +1,24 @@
+name: Export 3proxy ARM32 Tar
+
+on:
+  workflow_dispatch: # Cho phép bấm nút chạy thủ công trên web
+
+jobs:
+  build-tar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull 3proxy ARM/v7 image
+        run: |
+          docker pull --platform linux/arm/v7 ghcr.io/3proxy/3proxy:latest
+
+      - name: Save image to 3proxy.tar
+        run: |
+          docker save -o 3proxy.tar ghcr.io/3proxy/3proxy:latest
+          ls -lh 3proxy.tar
+
+      - name: Upload 3proxy.tar as Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 3proxy-arm-v7
+          path: 3proxy.tar
+          retention-days: 7
